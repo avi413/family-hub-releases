@@ -224,6 +224,11 @@ function renderDay() {
   let html = '';
   const hol = t?.holidays || [];
   if (hol.length) html += `<div class="row">🎉 ${esc(hol.join(' · '))}</div>`;
+  // Day items without hours (a test, a party) that concern me or everyone.
+  for (const e of (t?.events || []).filter((x) => includes(x.who, store.me) || !x.who)) {
+    const named = whoList(e.who).some((n) => e.title.includes(n)) || same(e.who, EVERYONE) || !e.who;
+    html += `<div class="row">📅 <b>${esc(named ? e.title : e.who + ': ' + e.title)}</b></div>`;
+  }
   const items = [
     ...mySlots(t).map((s) => ({ at: s.start, end: s.end, kind: 'slot', s })),
     ...myRides(t).map((r) => ({ at: r.time, end: r.time, kind: 'ride', r })),
