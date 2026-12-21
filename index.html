@@ -7,11 +7,12 @@
   <meta name="theme-color" content="#14243a">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('fh_theme') || 'dark';</script>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div id="app"><div class="center muted">טוען…</div></div>
   <div id="toast" hidden></div>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>

@@ -464,6 +464,9 @@ function toggleMenu() {
     <button id="mTest">בדיקת התראה</button>
     <button class="ghost" id="mWho">להחליף אדם</button>
     <button class="ghost" id="mUnpair">לנתק את המחשב מהמשפחה</button>
+    <div class="sep">צבעים</div>
+    <div class="themes" id="themes">${[['dark', 'כהה'], ['green', 'כהה ירוק'], ['light', 'בהיר'], ['auto', 'לפי Windows']]
+      .map(([k, n]) => `<button class="ghost small" data-theme="${k}" aria-pressed="${(localStorage.getItem('fh_theme') || 'dark') === k}">${n}</button>`).join('')}</div>
     <div class="sep">כדי שיעבוד כל היום</div>
     <div class="muted" style="font-size:14px">
     ${installed ? '✓ מותקן כאפליקציה.' : '1. ב-Edge: ⋯ ← אפליקציות ← התקנת האתר כאפליקציה.<br>'}
@@ -471,6 +474,13 @@ function toggleMenu() {
     3. אפשר להקטין את החלון. לא לסגור אותו.<br>
     4. ב-Windows: הגדרות ← מערכת ← התראות: ש-Edge מורשה להציג התראות.
     </div></div>`;
+  document.querySelectorAll('#themes [data-theme]').forEach((b) => {
+    b.onclick = () => {
+      const k = b.dataset.theme;
+      localStorage.setItem('fh_theme', k); document.documentElement.dataset.theme = k;
+      document.querySelectorAll('#themes [data-theme]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    };
+  });
   document.getElementById('mTest').onclick = () => notify('🔔 בדיקה', 'ככה ייראו ההודעות מהמשפחה', { tag: 'test' });
   document.getElementById('mWho').onclick = () => { store.me = ''; route(); };
   document.getElementById('mUnpair').onclick = () => {
