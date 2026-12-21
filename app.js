@@ -286,7 +286,7 @@ function remind() {
 }
 
 // ----- chat and tasks -----
-const hidden = (m) => m.sos?.kind === 'loc' || String(m.text || '').startsWith(STOP_PREFIX);
+const hidden = (m) => m.sos?.kind === 'loc' || m.sos?.kind === 'ask' || m.text === '📍 איפה כולם?' || String(m.text || '').startsWith(STOP_PREFIX);
 // Mine = written as this person, from this computer or from their phone (no pop-up for what I wrote myself).
 const isMine = (m) => same(m.from, store.me);
 const forMe = (m) => !(m.to || []).length || (m.to || []).some((n) => same(n, store.me));
