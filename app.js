@@ -381,9 +381,8 @@ async function send(text, extra = {}) {
 async function deliver(id) {
   if (!state.pushUrl) return;
   try {
-    const idToken = await auth.currentUser.getIdToken();
     await fetch(state.pushUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ idToken, fam: store.family, id }) });
+      body: JSON.stringify({ fam: store.family, id }) });
   } catch { /* the phones still get it within minutes */ }
 }
 

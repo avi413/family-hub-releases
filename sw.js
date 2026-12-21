@@ -1,6 +1,6 @@
 // Family Hub on a computer: lets the page be installed as an app, opens it from a notification,
 // and keeps the last copy for when the network is down. The network always comes first, so updates are instant.
-const CACHE = 'fh-4';
+const CACHE = 'fh-5';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
